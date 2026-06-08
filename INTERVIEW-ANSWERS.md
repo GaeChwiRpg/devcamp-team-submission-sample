@@ -1,3 +1,9 @@
+<!--
+👋 이 파일에 무엇을 쓰나
+  - W10 면접 답변 5장 흐름 6개. PAAR (Problem / Approach / Action / Result)
+  - 시작점: W10, DECISIONS.md D-001 ~ D-N + INTEGRATION-LOG 회고 1줄을 재료로 재구성
+  - 면접에서 가장 강한 부분 — 본인이 어떤 판단을 왜 했는지 "흔적" 그대로 가져옴
+-->
 # INTERVIEW-ANSWERS — 5장 흐름 면접 답변 (template)
 
 > Week 10 책 9장의 PAAR 5장 답변 흐름을 본 프로젝트 경험으로 채운 sample.

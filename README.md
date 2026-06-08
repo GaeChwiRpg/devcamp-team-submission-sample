@@ -3,6 +3,20 @@
 > 딩코딩코 부트캠프 Week 9~10 팀 프로젝트 제출 형식 sample · 라이프사이클 5 단계 팀 분담 안내
 > 이 레포는 코호트 시작 시 자동으로 팀 레포로 복제됩니다 (`bootcamp-admin` 이 Git clone). 팀이 아래 템플릿을 채워가는 흐름.
 
+## 0. 처음 5분 — 지금 뭐 하면 되는가
+
+> 친절한 풀버전(따라하기 형식, Day 0~5 step-by-step, 막힘 표 포함): **[🤝 W9 팀 프로젝트 — 첫걸음 가이드](https://www.notion.so/W9-5-379ade118e3681fcb83cd85ae4fee3da)**
+>
+> 아래는 그 가이드의 핵심 5줄 요약입니다.
+
+1. **레포 clone** → `git checkout -b feat/day0-setup` (팀 PR #1 용 브랜치)
+2. **`CLAUDE.md` 골격 작성** — 팀 도메인 + 코딩 규칙 3개 + 작업 경계 (가장 먼저, 30분). 이후 모든 AI prompt 에 자동 포함
+3. **`DECISIONS.md D-001` 기록** — "우리 팀 도메인 선택 이유" (왜 5개 중 X 골랐는지 + 후보 비교 → 본 README "용어 사전" 의 [도메인 선택 4축 점수표](#도메인--기능-결정-1시간-안에) 참고)
+4. **`PRD.md v0.1`** — 페르소나 1명 + User Story 3개 (Must/Should/Could 각 1개) + 6 공통 필수 기능 매핑 (Day 1 안에)
+5. **Spring Initializr (`https://start.spring.io`) 로 base scaffold 생성** → 레포 루트에 풀고 commit → **팀 PR #1** (PR 본문 작성법: [.github/PULL_REQUEST_TEMPLATE.md](./.github/PULL_REQUEST_TEMPLATE.md))
+
+용어가 헷갈리면 → 본 README 의 [`## 용어 사전`](#용어-사전) 섹션. 막혔으면 본인 기수 #질문 채널에 시도/결과/막힌 지점 1줄씩.
+
 ## 이 레포에서 시작하는 법
 
 레포 루트에 비어 있는 템플릿이 깔려 있습니다. 팀이 채워야 할 순서:
@@ -22,7 +36,56 @@ PR 본문 표준은 [`.github/PULL_REQUEST_TEMPLATE.md`](./.github/PULL_REQUEST_
 
 채워진 정답 sample 은 [`GaeChwiRpg/devcamp-team-project-showcase`](https://github.com/GaeChwiRpg/devcamp-team-project-showcase) 참고 — 단, **본인 팀 진행 중에는 정답을 보지 않는 것이 학습 효과 큽니다.**
 
+## 용어 사전
 
+> 학생이 가장 자주 막히는 용어 정의 모음. 한 번 훑고 본문으로.
+
+### 라이프사이클 5 단계
+
+| 단계 | 1줄 정의 | 산출물 (이 레포) |
+|---|---|---|
+| 1. 기획 | 페르소나·User Story·6 필수 기능 정의 | `PRD.md` |
+| 2. 코딩 | 팀 헌법·계약·실제 구현 | `CLAUDE.md`, `API-CONTRACT.md`, 소스 |
+| 3. 테스트 | 단위·통합·E2E 시나리오 | `E2E-TESTS.md` 또는 `tests/` |
+| 4. 리뷰 | AI/사람 코드 리뷰 | `.github/workflows/ai-review.yml` |
+| 5. 배포·운영 | 컨테이너·모니터링·관측 | `MONITORING.md`, Docker / IaC |
+
+### 코딩 6 요소 (W8 강의 복습)
+
+- **claude.md**: 팀 헌법 — 도메인 컨텍스트 + 코딩 규칙 + 작업 경계
+- **Commands**: Claude Code 의 슬래시 명령 (`/pr-create` 등 자동화)
+- **Hooks**: 파일 저장·커밋 등 이벤트에 자동 실행되는 스크립트
+- **페목형제**: 페어 + 목격자 + 형(senior) + 제(junior) — 4 역할 분담 prompt 전략
+- **Context**: prompt 에 넣을 최소·필수 정보
+- **Needle**: prompt 의 "정확한 1줄 요청"
+
+### 도메인 · 기능 결정 (1시간 안에)
+
+5개 추천 프로젝트(운영 티켓 / 커머스 클레임 / 채용 파이프라인 / 콘텐츠 검수 / 의료 예약) 또는 자율 주제를 다음 4축으로 점수화. 합산 9점+이 안전:
+
+| 축 | 좋은 신호 | 나쁜 신호 |
+|---|---|---|
+| **익숙함** | 팀원 1명+가 실무·알바·일상에서 본 적 있음 | 전원 처음, 페르소나 상상 어려움 |
+| **데이터 그림** | 어떤 row 가 있을지 머릿속에 그려짐 | "뭐가 들어가는지" 막연 |
+| **6 필수 자연스러움** | 권한·트랜잭션·검색·캐시·비동기·AI 가 도메인 안에 자연스럽게 등장 | 억지로 끼워 맞춰야 함 |
+| **면접 설명력** | "왜 이걸 만들었나" 한 문장으로 설명 가능 | 면접관에 "그래서 뭐가 어렵나" 받을 시 막힘 |
+
+**피해야 할 후보**: 외부 결제·실시간 시세·법규 강한 분야(의료 진단 등) — 5일 안에 인증·데이터 의존성 부담.
+
+**기능 결정**: 6 공통 필수 (권한·트랜잭션·검색·캐시·비동기·AI 보조) 를 본인 도메인에 자연스럽게 매핑. 매핑 표 작성법 + 다른 도메인 예시는 [`examples/week9-team-domain-selection.md`](./examples/week9-team-domain-selection.md).
+
+**User Story 3개**: Must (Day 1~2 심장 기능) / Should (Day 3~4 부가) / Could (Day 5 보너스) 1개씩. INVEST 축약: Independent + Testable + Small.
+
+### PR 가드 자동 검증
+
+`team-pr-guard` workflow 가 PR 본문에 다음을 자동 검증 — 어기면 ❌:
+- 라이프사이클 단계 체크박스 ≥ 1개 체크
+- 검증 섹션 본문 ≥ 10자
+- 전체 본문 ≥ 200자
+
+### MCP 도구 (W8 강의에서 셋업 가정)
+
+라이프사이클 단계별 권장 MCP: Jira MCP (기획) / Playwright MCP (테스트) / Sentry MCP (운영) / Browser MCP. **Claude Code 에 안 잡혀 있어도 진행 가능** — Jira 는 GitHub Issues, Playwright 는 단위/통합 테스트, Sentry 는 Docker Compose 로그 + 헬스체크 endpoint 로 대체.
 
 ## Week 9의 위치
 

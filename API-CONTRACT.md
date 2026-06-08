@@ -1,3 +1,9 @@
+<!--
+👋 이 파일에 무엇을 쓰나
+  - endpoint 명세 + 변경 이력. method / path / 요청 본문 / 응답 본문 / 에러 케이스
+  - 시작점: Day 2, 코딩 책임자가 5개 endpoint 명세부터. 이후 모든 변경은 이 문서 업데이트와 동반 PR
+  - 충돌 방지: endpoint 추가는 누구나 OK, 기존 endpoint 변경은 DECISIONS 에 사유 1줄
+-->
 # API-CONTRACT v0.1
 
 > API 계약 + 변경 이력. 모든 endpoint 변경은 이 문서 업데이트와 동반.

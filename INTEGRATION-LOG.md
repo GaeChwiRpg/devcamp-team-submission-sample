@@ -1,3 +1,9 @@
+<!--
+👋 이 파일에 무엇을 쓰나
+  - Day 1~5 일자별 진행 로그. 그날 한 일 / blocker / 다음날 액션 + 회고 1줄
+  - 시작점: Day 1 끝에 첫 entry. 매일 끝나기 전 5분 작성 (5일 × 3명 = 15 entry)
+  - 채워진 예시: examples/week9-team-integration-log.md
+-->
 # INTEGRATION LOG — 일자별 + 담당자별 진행 (template)
 
 > 팀 통합 진행 로그. 매일 끝나기 전 그날 한 일 요약 + blocker + 다음날 액션.
