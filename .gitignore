@@ -1,0 +1,16 @@
+# E2E 의존성 / 산출물
+tests/e2e/node_modules/
+tests/e2e/package-lock.json
+tests/e2e/playwright-report/
+tests/e2e/test-results/
+
+# 빌드 산출물
+build/
+target/
+.gradle/
+out/
+
+# 로컬 환경
+.env
+.env.local
+.DS_Store
