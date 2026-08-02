@@ -1,3 +1,9 @@
+<!--
+👋 이 파일에 무엇을 쓰나
+  - 배포 / 운영 도구 선택 + 시나리오. Sentry 또는 대안(Docker Compose 로그 + 헬스체크 endpoint)
+  - 시작점: Day 4, 운영 책임자가 최소 셋업 → 에러 capture 테스트 → 대시보드 캡처
+  - 부담 크면: Sentry 안 깔고 Docker Compose 로그 + /healthz endpoint 만으로 5단계 통과 OK
+-->
 # MONITORING — 운영 모니터링 가이드 (template)
 
 > 배포·운영 단계 (라이프사이클 5단계) 책임자가 채우는 템플릿.

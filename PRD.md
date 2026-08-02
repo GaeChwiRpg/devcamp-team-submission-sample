@@ -1,3 +1,9 @@
+<!--
+👋 이 파일에 무엇을 쓰나
+  - 한 줄 소개 + 페르소나 1명 + User Story 3개 (Must / Should / Could) + 6 공통 필수 기능 매핑 + 범위 외(Out of scope)
+  - 시작점: Day 1, 기획 책임자. 30분 안에 v0.1 → 팀 PR #1 에 포함
+  - 도메인 / 기능 결정 휴리스틱은 README "용어 사전" 또는 examples/week9-team-domain-selection.md
+-->
 # PRD — (제품 이름)
 
 > 기획 단계 (라이프사이클 1단계) 책임자가 채우는 템플릿.

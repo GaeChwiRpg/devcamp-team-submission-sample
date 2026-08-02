@@ -1,3 +1,9 @@
+<!--
+👋 이 파일에 무엇을 쓰나
+  - 5일 / N PR 마무리 회고. KPT (Keep / Problem / Try) + Phase 3 (W10) 우선순위
+  - 시작점: Day 5 점심 이후 팀 30분 회고 미팅 결과 그대로
+  - 활용: INTERVIEW-ANSWERS 의 "잘된 점 / 막힌 점 / 다음에 다르게 할 것" 답변 재료
+-->
 # RETROSPECTIVE — 회고 (template)
 
 > 5일 / N PR 마무리 회고. KPT 형식 + Phase 3 우선순위.
