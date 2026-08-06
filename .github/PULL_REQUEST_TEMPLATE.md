@@ -3,13 +3,9 @@ Week 9 팀 프로젝트 PR 본문 표준 (SoT).
 
 학생 개인 레포의 PR 형식과 다릅니다 (개인 = 미션 폴더 1개 + report.md / 팀 = 라이프사이클 단계 + 책임자 + AI 보조 흔적).
 
-자동 추론 규칙: team-pr-guard.yml 이 PR 유형 / 라이프사이클 단계 / 검증을 항상 검사하고, `대표 PAAR PR` 선택 시 아래 `대표 PAAR` 섹션도 강하게 검사합니다.
+자동 추론 규칙: team-pr-guard.yml 이 라이프사이클 단계 / 검증 / 본문 밀도를 항상 검사합니다.
+PAAR 링크는 선택 사항이며, 채운다면 `PAAR-CARDS.md` 카드와 같은 baseline/action/result 근거를 맞춰 적으세요.
 -->
-
-## PR 유형
-
-- [ ] 일반 PR
-- [ ] 대표 PAAR PR (`PAAR-CARDS.md` 에 연결되는 학생 대표 PR)
 
 ## 담당 기능
 
@@ -37,20 +33,21 @@ Week 9 팀 프로젝트 PR 본문 표준 (SoT).
 - (예: contract test 4건 통과 — `tests/...`)
 - (예: Playwright E2E 1 시나리오 — `tests/e2e/...`)
 
-## 대표 PAAR
+## PAAR 링크 (선택)
 
-> `대표 PAAR PR` 일 때만 채우세요. 활성 학생 1명당 1개 대표 PR 만 깊게 잡습니다.
-> `Result` 는 같은 조건의 전후 변화 또는 불변식이어야 하며, CI 통과 / PR 수 / 테스트 개수만 적으면 guard 에서 실패합니다.
+> 이 PR 이 특정 PAAR 카드의 baseline, action, result 증거를 직접 추가했다면만 채우세요.
+> 비워도 guard 는 통과합니다. 다만 채운 내용은 `PAAR-CARDS.md` 와 같은 조건/같은 근거로 맞춰야 합니다.
 
-- PAAR card: `PAAR-CARDS.md#학생-a--paar-a`
+- PAAR card: `PAAR-CARDS.md#학생-이름--paar-id`
 - Problem:
 - Analyze option 1:
 - Analyze option 2:
 - Decision criteria:
-- Action owner:
-- Action PR link:
-- Action evidence link:
-- Baseline evidence:
+- Baseline evidence path:
+- Baseline observed result:
+- Action code paths:
+- Action PR/commit (optional):
+- Result evidence path:
 - Result (same condition/invariant):
 - Limitation:
 - Next action:
@@ -74,10 +71,9 @@ Week 9 팀 프로젝트 PR 본문 표준 (SoT).
 
 ## 체크리스트
 
-- [ ] `일반 PR` 또는 `대표 PAAR PR` 중 1개만 체크
 - [ ] 라이프사이클 단계 1개 이상 체크
 - [ ] 검증 근거 1개 이상 명시
-- [ ] 대표 PAAR PR 이라면 Problem / Analyze 2옵션 / Decision criteria / Action owner+links / Baseline / Result / Limitation / Next action 완료
-- [ ] 대표 PAAR PR 의 Result 에 활동량(CI/PR 수/테스트 개수)만 쓰지 않음
+- [ ] PAAR 링크를 적었다면 Problem / Analyze 2옵션 / Decision criteria / Baseline / Action code paths / Result / Limitation / Next action 을 카드와 같은 근거로 맞춤
+- [ ] PAAR 링크를 적었다면 Result 에 활동량(CI/PR 수/테스트 개수)만 쓰지 않음
 - [ ] API 변경 시 `API-CONTRACT.md` 갱신
 - [ ] AI 보조 사용 시 hallucination 잡힌 사례가 있다면 `evidence/failure-cases.md` 에 추가
