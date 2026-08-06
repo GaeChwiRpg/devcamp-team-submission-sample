@@ -8,17 +8,18 @@
 레포 루트에 비어 있는 템플릿이 깔려 있습니다. 팀이 채워야 할 순서:
 
 1. **`PRD.md`** — 쉬운 한 줄 소개 / 대표 PAAR / 백엔드 필수 기능 6개의 문제·구현·검증 매핑
-2. **`DECISIONS.md`** — 첫 의사결정 D-001 부터 누적
-3. **`CLAUDE.md`** — 팀 헌법 (도메인 + 코딩 규칙 + 작업 경계). 모든 prompt 에 자동 포함
-4. **`API-CONTRACT.md`** — API endpoint + 변경 이력
-5. **`LIFECYCLE-COVERAGE.md`** — 5 단계 누가 무엇을 했는지 매트릭스
-6. **`INTEGRATION-LOG.md`** — Day 1~5 일자별 진행 + 회고 통계
-7. **`MONITORING.md`** — 운영 단계 책임자가 도구 선택 + 시나리오
-8. **`RETROSPECTIVE.md`** — Phase 2 종료 시 KPT + Phase 3 우선순위
-9. **`presentation/SLIDE-OUTLINE.md`** + **`presentation/DEMO-SCRIPT.md`** — Week 10 발표 골격
-10. **`INTERVIEW-ANSWERS.md`** — Week 10 면접 답변 5장 흐름 6개
+2. **`PAAR-CARDS.md`** — 활성 학생 1명당 대표 PAAR 1개를 고정하는 카드
+3. **`DECISIONS.md`** — 첫 의사결정 D-001 부터 누적
+4. **`CLAUDE.md`** — 팀 헌법 (도메인 + 코딩 규칙 + 작업 경계). 모든 prompt 에 자동 포함
+5. **`API-CONTRACT.md`** — API endpoint + 변경 이력
+6. **`LIFECYCLE-COVERAGE.md`** — 5 단계 누가 무엇을 했는지 매트릭스
+7. **`INTEGRATION-LOG.md`** — Day 1~5 일자별 진행 + 회고 통계
+8. **`MONITORING.md`** — 운영 단계 책임자가 도구 선택 + 시나리오
+9. **`RETROSPECTIVE.md`** — Phase 2 종료 시 KPT + Phase 3 우선순위
+10. **`presentation/SLIDE-OUTLINE.md`** + **`presentation/DEMO-SCRIPT.md`** — Week 10 발표 골격
+11. **`INTERVIEW-ANSWERS.md`** — Week 10 면접 답변 5장 흐름 6개
 
-PR 본문 표준은 [`.github/PULL_REQUEST_TEMPLATE.md`](./.github/PULL_REQUEST_TEMPLATE.md). PR 마다 라이프사이클 단계 + 검증 + AI 보조 흔적을 명시해야 [`team-pr-guard`](./.github/workflows/team-pr-guard.yml) CI 통과.
+PR 본문 표준은 [`.github/PULL_REQUEST_TEMPLATE.md`](./.github/PULL_REQUEST_TEMPLATE.md). 모든 PR 은 라이프사이클 단계 + 검증 + AI 보조 흔적을 명시해야 하고, `대표 PAAR PR` 을 체크한 PR 은 `PAAR-CARDS.md` 카드 링크와 Problem / Analyze / Action / Result 근거까지 채워야 [`team-pr-guard`](./.github/workflows/team-pr-guard.yml) CI 통과.
 
 채워진 정답 sample 은 [`GaeChwiRpg/devcamp-team-project-showcase`](https://github.com/GaeChwiRpg/devcamp-team-project-showcase) 참고 — 단, **본인 팀 진행 중에는 정답을 보지 않는 것이 학습 효과 큽니다.**
 
@@ -76,6 +77,7 @@ Week 8에서 개인이 6 요소(claude.md / Commands / Hooks / 페목형제 / Co
 ### 팀 공통
 
 - `PRD.md` — 제품 요구사항 (기획 단계)
+- `PAAR-CARDS.md` — 활성 학생별 대표 PAAR 카드
 - `CLAUDE.md` — 팀 헌법 (도메인 + 코딩 규칙 + 작업 경계)
 - `API-CONTRACT.md` — API 계약 + 변경 이력 (코딩 단계)
 - `E2E-TESTS.md` 또는 `tests/e2e/` — Playwright 시나리오 (테스트 단계)
@@ -101,6 +103,8 @@ Week 8에서 개인이 6 요소(claude.md / Commands / Hooks / 페목형제 / Co
 - 권한·트랜잭션·검색·캐시·비동기·AI 보조 각각을 `문제 → 필요성 → 구현 → 검증`으로 설명합니다.
 - AI가 프로젝트 아이디어에 없던 기술이나 측정하지 않은 결과를 추가하지 못하게 `CLAUDE.md`의 PRD 작성 규칙을 유지합니다.
 - PR 본문에는 **담당 기능 + 검증 범위 + 라이프사이클 단계 + 팀 내 역할**이 모두 드러나야 합니다.
+- 활성 학생마다 **대표 PAAR PR 1개**를 정하고 `PAAR-CARDS.md` 와 연결합니다.
+- 대표 PAAR PR 의 `Result` 는 같은 조건의 전후 변화 또는 불변식이어야 합니다. `CI 통과`, `PR 수`, `테스트 개수`만 적으면 안 됩니다.
 - 코드보다 "**내가 어디를 어떤 도구로 어떻게 검증했는지**"가 설명 가능해야 합니다.
 - AI를 써서 구현 속도는 올리되 품질 통제는 사람이 유지합니다 (Week 8 검증 루프 4단계 그대로).
 
@@ -117,6 +121,7 @@ Week 8에서 개인이 6 요소(claude.md / Commands / Hooks / 페목형제 / Co
 - 추천 프로젝트 또는 자율 주제 1택 + 공통 필수 기능 6개 모두 포함
 - 라이프사이클 **5 단계 모두**에 도구 적용 흔적 (단계별 산출물 ≥ 1)
 - 개인 PR 2개 이상 + PR마다 라이프사이클 단계 명시
+- 활성 학생마다 대표 PAAR PR 1개 이상 + `PAAR-CARDS.md` 연결
 - API 계약 변경 이력 추적 가능
 - AI 보조 기능 검증 메모 포함
 - 팀 통합 로그에 단계별 담당자 + 진행 상태

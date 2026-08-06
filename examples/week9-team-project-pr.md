@@ -1,9 +1,14 @@
-# Week 9 Team Project — PR 본문 sample
+# Week 9 Team Project — 대표 PAAR PR sample
 
 > 팀 레포 [`.github/PULL_REQUEST_TEMPLATE.md`](../.github/PULL_REQUEST_TEMPLATE.md) 형식 그대로, 채워진 sample.
-> 학생이 본인 팀 PR 작성 시 이 sample 의 톤 / 깊이를 참고.
+> 학생이 본인 팀 PR 작성 시 이 sample 의 톤 / 깊이를 참고. 아래 예시는 `대표 PAAR PR` 을 체크한 경우다.
 
 ---
+
+## PR 유형
+
+- [ ] 일반 PR
+- [x] 대표 PAAR PR
 
 ## 담당 기능
 
@@ -27,8 +32,23 @@
 ## 검증
 
 - Contract test: `src/test/java/.../InventoryContractTest.java` 4건 통과
-- E2E test: `tests/e2e/inventory-decrease.spec.ts` Playwright 50 동시 요청 결과 (음수 재고 0건)
+- E2E test: `tests/e2e/inventory-decrease.spec.ts` naive 버전과 수정 버전을 같은 50 동시 요청으로 각각 3회 실행
 - 담당 기능 데모 로그: `INTEGRATION-LOG.md` Day 3 항목
+
+## 대표 PAAR
+
+- PAAR card: `PAAR-CARDS.md#학생-c--paar-c`
+- Problem: 마지막 재고 1개에서 조회 후 차감 방식으로는 50 동시 요청 중 초과 차감이 발생했습니다.
+- Analyze option 1: 애플리케이션 레벨 synchronized 로 직렬화, 단일 인스턴스에서는 단순하지만 멀티 인스턴스에서 깨집니다.
+- Analyze option 2: DB `PESSIMISTIC_WRITE` 락으로 같은 재고 row 를 직렬화, 구현 복잡도는 늘지만 여러 인스턴스에서도 일관성을 유지합니다.
+- Decision criteria: 음수 재고 0건, 구현 설명 가능성, 현재 팀의 멀티 인스턴스 대응 필요성, 후속 확장성을 기준으로 결정했습니다.
+- Action owner: 학생 C
+- Action PR link: PR #12
+- Action evidence link: `evidence/concurrency/inventory-last-slot.md`
+- Baseline evidence: naive decrease 로 50 동시 요청을 3회 실행했을 때 1회에서 음수 재고 -1, 초과 차감 2건이 발생했습니다.
+- Result (same condition/invariant): 같은 50 동시 요청과 동일 seed 데이터에서 음수 재고 0건, 초과 차감 0건, 성공 47건 + 실패 3건으로 불변식을 지켰습니다.
+- Limitation: 단일 DB 인스턴스에서만 확인했고, 락 대기 시간 p95 는 아직 측정하지 못했습니다.
+- Next action: 200 동시 요청과 캐시 invalidation 이 섞인 시나리오에서 락 대기 시간까지 측정합니다.
 
 ## API 변경
 
@@ -51,8 +71,11 @@
 
 ## 체크리스트
 
+- [x] `일반 PR` 또는 `대표 PAAR PR` 중 1개만 체크
 - [x] 라이프사이클 단계 1개 이상 체크
 - [x] 검증 근거 1개 이상 명시
+- [x] 대표 PAAR 섹션 완성
+- [x] Result 를 활동량이 아닌 같은 조건 결과로 작성
 - [x] API 변경 → API-CONTRACT.md 갱신
 - [x] AI 보조 사용 → hallucination 1건 잡힌 사례 evidence 에 누적
 

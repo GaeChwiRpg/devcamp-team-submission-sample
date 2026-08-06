@@ -7,11 +7,23 @@
 
 PR 본문에 모두 명시 (`team-pr-guard.yml` 이 검증):
 
+- [ ] `일반 PR` 또는 `대표 PAAR PR` 중 1개 선택
 - [ ] 담당 기능 범위 (2~3 줄)
 - [ ] **본 PR 이 다룬 라이프사이클 단계** (코딩 / 테스트 / 리뷰 / 배포·운영 중 1개 이상)
 - [ ] 검증 근거 1개 이상 (contract test, E2E, 측정 결과 중)
 - [ ] 팀 내 역할 + 연동 포인트
 - [ ] AI 보조 사용 여부 + (사용 시) hallucination 잡힌 사례
+
+## 대표 PAAR PR 이라면 추가
+
+- [ ] `PAAR-CARDS.md` 카드 링크
+- [ ] `Problem` 1개
+- [ ] `Analyze option` 2개 이상 + `Decision criteria`
+- [ ] `Action owner` + `Action PR link` + `Action evidence link`
+- [ ] 해결 전 `Baseline evidence`
+- [ ] 같은 조건의 `Result` 또는 불변식
+- [ ] `Limitation` + `Next action`
+- [ ] Result 가 `CI 통과` / `PR 수` / `테스트 개수` 같은 활동량만으로 끝나지 않음
 
 ## 권장 증빙 (PR 본문 또는 `evidence/` 폴더)
 
@@ -40,5 +52,6 @@ PR 본문 1~2줄을 어떻게 적을지 막막할 때:
 - "이번 PR 은 재고 조회/차감 API 를 담당했습니다 (코딩 + 테스트 단계)."
 - "주문 서비스와의 연동 계약은 `inventory-reserve`, `inventory-release` 두 개입니다."
 - "검증은 contract test 4건 + Playwright E2E 1건 + 동시 요청 50건 시나리오로 확인했습니다."
+- "대표 PAAR PR 이라면 baseline 은 잔여 재고 -1 이었고, 같은 50 동시 요청에서 수정 후 음수 재고 0건으로 바뀌었다고 적습니다."
 - "리뷰 단계는 `.github/workflows/ai-review.yml` 자동 트리거, 운영 단계는 별도 PR 로 분리 예정."
 - "남은 리스크는 캐시 invalidation 과 타임아웃 처리입니다."
