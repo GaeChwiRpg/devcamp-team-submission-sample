@@ -13,11 +13,14 @@
 4. **`CLAUDE.md`** — 팀 헌법 (도메인 + 코딩 규칙 + 작업 경계). 모든 prompt 에 자동 포함
 5. **`API-CONTRACT.md`** — API endpoint + 변경 이력
 6. **`LIFECYCLE-COVERAGE.md`** — 5 단계 누가 무엇을 했는지 매트릭스
-7. **`INTEGRATION-LOG.md`** — Day 1~5 일자별 진행 + 회고 통계
-8. **`MONITORING.md`** — 운영 단계 책임자가 도구 선택 + 시나리오
-9. **`RETROSPECTIVE.md`** — Phase 2 종료 시 KPT + Phase 3 우선순위
-10. **`presentation/SLIDE-OUTLINE.md`** + **`presentation/DEMO-SCRIPT.md`** — Week 10 발표 골격
-11. **`INTERVIEW-ANSWERS.md`** — Week 10 면접 답변 5장 흐름 6개
+7. **`AI-EVIDENCE.md`** — **AI Native 레인 미션의 전부.** 레인별 빈칸 이력서 문장 + 증거 링크 + 20건 눈 채점 표
+8. **`REVIEW-VERDICT.md`** — 리뷰 레인 담당자의 딩코리뷰 판정표 (최소 1건 반려)
+9. **`INTEGRATION-LOG.md`** — Day 1~5 일자별 진행 + 회고 통계
+
+나머지는 **선택/W10 준비물**입니다 (필수 아님):
+
+- `MONITORING.md` — 운영 도구 시나리오 (배포·운영 레인 증거로 갈음 가능)
+- `RETROSPECTIVE.md`, `presentation/SLIDE-OUTLINE.md` + `DEMO-SCRIPT.md`, `INTERVIEW-ANSWERS.md` — Week 10에 채움
 
 PR 본문 표준은 [`.github/PULL_REQUEST_TEMPLATE.md`](./.github/PULL_REQUEST_TEMPLATE.md). 모든 PR 은 라이프사이클 단계 + 검증 + AI 보조 흔적을 명시해야 하며, `PAAR-CARDS.md` 링크는 관련 PR 에서만 선택적으로 남깁니다. [`team-pr-guard`](./.github/workflows/team-pr-guard.yml) 는 일반 PR 핵심 검사(라이프사이클 단계 + 검증 + 본문 밀도)만 차단합니다.
 
@@ -58,33 +61,37 @@ Week 8에서 개인이 6 요소(claude.md / Commands / Hooks / 페목형제 / Co
 - 비동기 또는 이벤트 흐름 1개 이상
 - AI 보조 기능 1개 이상 (요약/분류/우선순위 추천/답변 초안 등)
 
-### 축 3. 라이프사이클 5 단계 팀 분담 (모든 단계 적용)
+### 축 3. 라이프사이클 5 레인 = 1인 1미션 (AI Native 영역)
 
-책 `books/05-week8-10x-ai-native-developer.md` 9·10주차 도구를 팀이 분담해서 운영:
+각 레인은 **미션 한 문장 + 빈칸 이력서 문장 + 증거 1개**로 끝납니다. 전문은 [`AI-EVIDENCE.md`](./AI-EVIDENCE.md) — 채운 문장은 W10에서 본인 이력서에 그대로 이식합니다.
 
-| 단계 | 책 챕터 | 권장 도구 | 팀 산출물 |
-| --- | --- | --- | --- |
-| **1. 기획** | 9주차 03 | Jira MCP, AI PRD 자동 생성 | `PRD.md`, 티켓 분해 |
-| **2. 코딩** | 7주차 04~07, 9주차 02·04·05 | claude.md 헌법, Commands, Hooks, gh CLI, Sub-agents, claude-squad | `CLAUDE.md`, `API-CONTRACT.md` |
-| **3. 테스트** | 9주차 06 | Playwright MCP, Browser MCP | `E2E-TESTS.md` + 시나리오 |
-| **4. 리뷰** | 10주차 01 | Claude GitHub Actions Review, CodeRabbit | `.github/workflows/ai-review.yml` + 리뷰 메모 |
-| **5. 배포·운영** | 10주차 06, 02~05 | Sentry MCP, Docker, Terraform | `MONITORING.md`, IaC 또는 Docker Compose |
+| 단계 | 미션 (한 문장) | 증거 1개 |
+| --- | --- | --- |
+| **1. 기획** | AI로 PRD 초안을 만들고 팀 리뷰에서 걸러낸 허구/과장 항목을 기록해라 | PRD diff + 제거 목록 |
+| **2. 코딩** (전원) | 기존 PR 템플릿 그대로 — AI 보조 흔적 + hallucination 잡은 사례 (신규 요구 없음) | PR 본문 + `evidence/failure-cases.md` |
+| **3. 테스트** | Claude에 컨트롤러를 주고 "깨질 것 같은 요청 30개"를 curl로 만들게 해 내 API를 부숴라. 1건 이상 고쳐라 | 500→400 before/after 로그 |
+| **4. 리뷰** | 딩코리뷰 지적을 채택/반려 판정해라. 최소 1건은 반려하고 코드로 증명해라 | [`REVIEW-VERDICT.md`](./REVIEW-VERDICT.md) |
+| **5. 배포·운영** | 서버 에러가 나면 AI가 이슈를 자동으로 따게 만들어라 (트래커는 팀 자유) + 사람이 확정/오탐 검수 | 자동 생성 이슈 + 검수 코멘트 (골격: [`scripts/ai-issue-report.sh`](./scripts/ai-issue-report.sh)) |
 
-5 단계 모두 적용 흔적이 evidence에 있어야 통과. 단 도구 깊이는 팀 사정에 맞게 조정 (예: 배포 단계는 Docker Compose로만 끝내도 OK).
+5 레인 모두 `AI-EVIDENCE.md` 에 채워져야 통과. 인원이 적은 팀은 겸임 레인만 수행하고 빈 레인은 `LIFECYCLE-COVERAGE.md` 에 사유를 적습니다.
 
 ## 산출물
 
-### 팀 공통
+### 팀 공통 (필수 6종 + AI-EVIDENCE)
 
 - `PRD.md` — 제품 요구사항 (기획 단계)
-- `PAAR-CARDS.md` — 활성 학생별 PAAR 카드
 - `CLAUDE.md` — 팀 헌법 (도메인 + 코딩 규칙 + 작업 경계)
 - `API-CONTRACT.md` — API 계약 + 변경 이력 (코딩 단계)
-- `E2E-TESTS.md` 또는 `tests/e2e/` — Playwright 시나리오 (테스트 단계)
-- `.github/workflows/ai-review.yml` — Claude Actions 또는 CodeRabbit 설정 (리뷰 단계)
-- `MONITORING.md` — Sentry 또는 운영 도구 설정 (운영 단계)
-- `INTEGRATION-LOG.md` — 팀 통합 진행 로그
 - `LIFECYCLE-COVERAGE.md` — 5 단계 누가 무엇을 적용했는지
+- `INTEGRATION-LOG.md` — 팀 통합 진행 로그
+- `AI-EVIDENCE.md` — **레인별 이력서 문장 + 증거 + 20건 눈 채점 표** (AI Native 영역의 SoT)
+- `REVIEW-VERDICT.md` — 리뷰 레인 판정표 (AI-EVIDENCE 레인 4의 증거)
+
+### 선택 (팀 사정에 맞게)
+
+- `PAAR-CARDS.md`, `MONITORING.md`, `DECISIONS.md` — 쓰면 평가에 유리하지만 없어도 차단 안 됨
+- `tests/e2e/` (Playwright) — **프론트 화면이 있는 팀만.** 백엔드만 있는 팀의 테스트 레인은 "AI 엣지케이스 부수기"로 갈음
+- `.github/workflows/ai-review.yml` — **선택.** 중앙 딩코리뷰가 이미 모든 PR에 붙으므로 없어도 됨 (자기 API 키 필요)
 
 ### 개인
 
@@ -119,9 +126,9 @@ Week 8에서 개인이 6 요소(claude.md / Commands / Hooks / 페목형제 / Co
 ## 평가 기준 요약
 
 - 추천 프로젝트 또는 자율 주제 1택 + 공통 필수 기능 6개 모두 포함
-- 라이프사이클 **5 단계 모두**에 도구 적용 흔적 (단계별 산출물 ≥ 1)
+- **`AI-EVIDENCE.md` 의 레인별 이력서 문장이 채워졌는가 + 증거와 숫자가 일치하는가** (AI Native 영역은 이것만 본다)
+- `REVIEW-VERDICT.md` 에 반려 ≥ 1건 (근거 포함)
+- AI 보조 기능(제품 기능)의 20건 눈 채점 표 + 오답 3건 분석
 - 개인 PR 2개 이상 + PR마다 라이프사이클 단계 명시
-- 활성 학생마다 PAAR 카드 1개 이상 유지 + 관련 PR 에서 선택 링크 가능
 - API 계약 변경 이력 추적 가능
-- AI 보조 기능 검증 메모 포함
 - 팀 통합 로그에 단계별 담당자 + 진행 상태

@@ -101,13 +101,13 @@ Comment(id, ticket_id, author_id, body, ai_drafted, created_at)
 
 각 단계는 책임자 1명이 산출물 끝까지 책임. 단계 간 협업은 PR 본문 + INTEGRATION-LOG.md 로 동기화.
 
-| 단계 | 책임자 | 도구 |
+| 단계 | 책임자 | 미션 (AI-EVIDENCE.md 레인 참고) |
 | --- | --- | --- |
-| 기획 | (팀원 A) | Jira MCP, AI PRD |
-| 코딩 | 팀 전원 | claude.md, Commands, Hooks, gh CLI |
-| 테스트 | (팀원 B) | Playwright MCP |
-| 리뷰 | (팀원 C) | Claude GitHub Actions |
-| 배포·운영 | (팀원 D) | Sentry MCP, Docker |
+| 기획 | (팀원 A) | AI PRD 초안 → 허구/과장 걸러내기 |
+| 코딩 | 팀 전원 | PR마다 AI 보조 흔적 + hallucination 사례 |
+| 테스트 | (팀원 B) | AI 생성 엣지케이스 30개로 API 부수기 |
+| 리뷰 | (팀원 C) | 딩코리뷰 판정표 (REVIEW-VERDICT.md, 반려 ≥ 1건) |
+| 배포·운영 | (팀원 D) | 에러 → AI 자동 이슈 + 사람 검수 |
 
 ## 변경 절차
 

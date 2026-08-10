@@ -5,13 +5,13 @@
 
 ## 매트릭스
 
-| 단계 | 책임자 | 핵심 도구 | 산출물 | 상태 |
+| 단계 | 책임자 | 미션 (AI-EVIDENCE.md 레인) | 산출물 | 상태 |
 | --- | --- | --- | --- | --- |
-| 1. 기획 | (팀원 A) | Jira MCP, AI PRD | `PRD.md`, `DECISIONS.md` | (Phase 2 ✅ / Phase 3 ⏳) |
-| 2. 코딩 | 팀 전원 | claude.md, Commands, Hooks, gh CLI | `CLAUDE.md`, `API-CONTRACT.md`, `src/`, `.claude/` | |
-| 3. 테스트 | (팀원 B) | Playwright MCP | `tests/e2e/`, `.github/workflows/e2e.yml` | |
-| 4. 리뷰 | (팀원 C) | Claude GitHub Actions | `.github/workflows/ai-review.yml` | |
-| 5. 배포·운영 | (팀원 D) | Sentry MCP, Docker | `MONITORING.md`, `docker-compose.yml`, `Dockerfile` | |
+| 1. 기획 | (팀원 A) | AI PRD 초안 → 허구 걸러내기 | `PRD.md` diff + 제거 목록 | (Phase 2 ✅ / Phase 3 ⏳) |
+| 2. 코딩 | 팀 전원 | PR마다 AI 보조 흔적 + hallucination 사례 | `CLAUDE.md`, `API-CONTRACT.md`, `src/`, `evidence/failure-cases.md` | |
+| 3. 테스트 | (팀원 B) | AI 엣지케이스 30개로 API 부수기 (프론트 팀만 Playwright) | 500→400 before/after 로그 (`tests/e2e/`는 선택) | |
+| 4. 리뷰 | (팀원 C) | 딩코리뷰 판정 (반려 ≥ 1건) | `REVIEW-VERDICT.md` | |
+| 5. 배포·운영 | (팀원 D) | 에러 → AI 자동 이슈 + 사람 검수 | 이슈 링크 + 검수 코멘트 (`scripts/ai-issue-report.sh`) | |
 
 ## 단계별 적용 흐름
 
@@ -32,21 +32,21 @@
 
 ### 3. 테스트
 
-- 산출물: `tests/e2e/*.spec.ts`, `.github/workflows/e2e.yml`
-- 도구: Playwright MCP — 시나리오 N개 (성공 + 실패 케이스)
-- 한계: (예: 시나리오 4개 확장은 Phase 3)
+- 산출물: AI 엣지케이스 before/after 로그 (`AI-EVIDENCE.md` 레인 3) — 프론트 팀만 `tests/e2e/*.spec.ts` 추가
+- 도구: Claude Code — 컨트롤러 기반 "깨질 요청 30개" curl 생성
+- 한계: (예: 인증 필요한 엔드포인트는 토큰 발급 후 재실행 예정)
 
 ### 4. 리뷰
 
-- 산출물: `.github/workflows/ai-review.yml`
-- 도구: Claude GitHub Actions Review — 팀 CLAUDE.md 핵심 룰 prompt 전달
-- 한계: (예: Day 4 PR 부터 자동 활성화. 초반 PR 은 사람 리뷰만)
+- 산출물: `REVIEW-VERDICT.md` — 딩코리뷰 지적 판정표 (반려 ≥ 1건)
+- 도구: 중앙 딩코리뷰 (자동, 설정 불필요). `ai-review.yml` 은 선택
+- 한계: (예: Day 4 PR 부터 판정표 누적 시작. 초반 PR 은 사람 리뷰만)
 
 ### 5. 배포·운영
 
-- 산출물: `MONITORING.md`, `docker-compose.yml`, `Dockerfile`
-- 도구: Sentry MCP, Docker Compose
-- 한계: (예: Phase 2 단계라 실 트래픽 부재 → Phase 3 의도적 NPE 시나리오로 보강)
+- 산출물: AI 자동 생성 이슈 링크 + 사람 검수 코멘트 (`AI-EVIDENCE.md` 레인 5)
+- 도구: `scripts/ai-issue-report.sh` (또는 @ControllerAdvice 훅 / Sentry webhook) + 팀 이슈 트래커
+- 한계: (예: Phase 2 단계라 실 트래픽 부재 → 의도적 NPE 시나리오로 에러 유발 후 검증)
 
 ## Phase 진행 상태
 
@@ -57,10 +57,10 @@
 
 ## Phase 2 통과 검증 체크리스트
 
-| 단계 | 산출물 존재 | AI 도구 설정 | 통과 |
+| 단계 | 산출물 존재 | AI-EVIDENCE 레인 채움 | 통과 |
 | --- | --- | --- | --- |
-| 기획 | PRD.md, DECISIONS.md | (Jira MCP 또는 dry-run) | ⏳ |
-| 코딩 | src/, CLAUDE.md, API-CONTRACT.md, .claude/ | claude.md/Commands/Hooks 모두 | ⏳ |
-| 테스트 | tests/e2e/, e2e.yml workflow | Playwright MCP 시나리오 sample | ⏳ |
-| 리뷰 | ai-review.yml | Claude Actions 통합 | ⏳ |
-| 운영 | MONITORING.md, docker-compose.yml, Dockerfile | Sentry MCP 가이드 | ⏳ |
+| 기획 | PRD.md + 제거 목록 | 레인 1 이력서 문장 + 증거 | ⏳ |
+| 코딩 | src/, CLAUDE.md, API-CONTRACT.md, evidence/failure-cases.md | 레인 2 이력서 문장 + 증거 | ⏳ |
+| 테스트 | before/after 로그 (프론트 팀: tests/e2e/) | 레인 3 이력서 문장 + 증거 | ⏳ |
+| 리뷰 | REVIEW-VERDICT.md (반려 ≥ 1건) | 레인 4 이력서 문장 + 증거 | ⏳ |
+| 운영 | AI 자동 이슈 + 검수 코멘트 | 레인 5 이력서 문장 + 증거 | ⏳ |
