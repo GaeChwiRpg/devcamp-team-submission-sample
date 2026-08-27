@@ -105,8 +105,8 @@ Comment(id, ticket_id, author_id, body, ai_drafted, created_at)
 | --- | --- | --- |
 | 기획 | (팀원 A) | AI PRD 초안 → 허구/과장 걸러내기 |
 | 코딩 | 팀 전원 | PR마다 AI 보조 흔적 + hallucination 사례 |
-| 테스트 | (팀원 B) | AI 생성 엣지케이스 30개로 API 부수기 |
-| 리뷰 | (팀원 C) | 딩코리뷰 판정표 (REVIEW-VERDICT.md, 반려 ≥ 1건) |
+| 테스트 | (팀원 B) | 동시 요청 50개로 정합성 깨기 → 락 또는 조건부 UPDATE로 해결 + 설명 3줄 |
+| 리뷰 | (팀원 C) | 딩코리뷰 판정표 (REVIEW-VERDICT.md — 판단 없는 전체 반영 금지) |
 | 배포·운영 | (팀원 D) | 에러 → AI 자동 이슈 + 사람 검수 |
 
 ## 변경 절차

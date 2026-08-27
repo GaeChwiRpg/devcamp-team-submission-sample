@@ -14,7 +14,7 @@
 5. **`API-CONTRACT.md`** — API endpoint + 변경 이력
 6. **`LIFECYCLE-COVERAGE.md`** — 5 단계 누가 무엇을 했는지 매트릭스
 7. **`AI-EVIDENCE.md`** — **AI Native 레인 미션의 전부.** 레인별 빈칸 이력서 문장 + 증거 링크 + 20건 눈 채점 표
-8. **`REVIEW-VERDICT.md`** — 리뷰 레인 담당자의 딩코리뷰 판정표 (최소 1건 반려)
+8. **`REVIEW-VERDICT.md`** — 리뷰 레인 담당자의 딩코리뷰 판정표 (지적별 확인 근거 필수, 반려 0건 가능)
 9. **`INTEGRATION-LOG.md`** — Day 1~5 일자별 진행 + 회고 통계
 
 나머지는 **선택/W10 준비물**입니다 (필수 아님):
@@ -69,8 +69,8 @@ Week 8에서 개인이 6 요소(claude.md / Commands / Hooks / 페목형제 / Co
 | --- | --- | --- |
 | **1. 기획** | AI로 PRD 초안을 만들고 팀 리뷰에서 걸러낸 허구/과장 항목을 기록해라 | PRD diff + 제거 목록 |
 | **2. 코딩** (전원) | 기존 PR 템플릿 그대로 — AI 보조 흔적 + hallucination 잡은 사례 (신규 요구 없음) | PR 본문 + `evidence/failure-cases.md` |
-| **3. 테스트** | Claude에 컨트롤러를 주고 "깨질 것 같은 요청 30개"를 curl로 만들게 해 내 API를 부숴라. 1건 이상 고쳐라 | 500→400 before/after 로그 |
-| **4. 리뷰** | 딩코리뷰 지적을 채택/반려 판정해라. 최소 1건은 반려하고 코드로 증명해라 | [`REVIEW-VERDICT.md`](./REVIEW-VERDICT.md) |
+| **3. 테스트** | 핵심 트랜잭션 API에 같은 자원으로 동시 요청 50개를 날려 데이터가 꼬이는 걸 재현하고, 락 또는 조건부 UPDATE로 고쳐서 증명해라 | 꼬임 캡처 → 수정 커밋 → 정상 캡처 + **본인 설명 3줄** |
+| **4. 리뷰** | 딩코리뷰 지적을 채택/반려 판정해라 — 판단 없이 전부 반영하지 마라 | [`REVIEW-VERDICT.md`](./REVIEW-VERDICT.md) |
 | **5. 배포·운영** | 서버 에러가 나면 AI가 이슈를 자동으로 따게 만들어라 (트래커는 팀 자유) + 사람이 확정/오탐 검수 | 자동 생성 이슈 + 검수 코멘트 (골격: [`scripts/ai-issue-report.sh`](./scripts/ai-issue-report.sh)) |
 
 5 레인 모두 `AI-EVIDENCE.md` 에 채워져야 통과. 인원이 적은 팀은 겸임 레인만 수행하고 빈 레인은 `LIFECYCLE-COVERAGE.md` 에 사유를 적습니다.
@@ -90,7 +90,7 @@ Week 8에서 개인이 6 요소(claude.md / Commands / Hooks / 페목형제 / Co
 ### 선택 (팀 사정에 맞게)
 
 - `PAAR-CARDS.md`, `MONITORING.md`, `DECISIONS.md` — 쓰면 평가에 유리하지만 없어도 차단 안 됨
-- `tests/e2e/` (Playwright) — **프론트 화면이 있는 팀만.** 백엔드만 있는 팀의 테스트 레인은 "AI 엣지케이스 부수기"로 갈음
+- `tests/e2e/` (Playwright) — **프론트 화면이 있는 팀만.** 백엔드만 있는 팀도 테스트 레인은 동시성 깨짐 재현 → 수정 → 재실행 증거와 본인 설명 3줄로 평가
 - `.github/workflows/ai-review.yml` — **선택.** 중앙 딩코리뷰가 이미 모든 PR에 붙으므로 없어도 됨 (자기 API 키 필요)
 
 ### 개인
@@ -127,7 +127,7 @@ Week 8에서 개인이 6 요소(claude.md / Commands / Hooks / 페목형제 / Co
 
 - 추천 프로젝트 또는 자율 주제 1택 + 공통 필수 기능 6개 모두 포함
 - **`AI-EVIDENCE.md` 의 레인별 이력서 문장이 채워졌는가 + 증거와 숫자가 일치하는가** (AI Native 영역은 이것만 본다)
-- `REVIEW-VERDICT.md` 에 반려 ≥ 1건 (근거 포함)
+- `REVIEW-VERDICT.md` 에 지적별 확인 근거가 있는가 (판단 없이 전부 반영하면 감점, 반려 0건 자체는 무방)
 - AI 보조 기능(제품 기능)의 20건 눈 채점 표 + 오답 3건 분석
 - 개인 PR 2개 이상 + PR마다 라이프사이클 단계 명시
 - API 계약 변경 이력 추적 가능

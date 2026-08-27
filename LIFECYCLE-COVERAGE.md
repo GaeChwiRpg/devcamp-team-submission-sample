@@ -9,8 +9,8 @@
 | --- | --- | --- | --- | --- |
 | 1. 기획 | (팀원 A) | AI PRD 초안 → 허구 걸러내기 | `PRD.md` diff + 제거 목록 | (Phase 2 ✅ / Phase 3 ⏳) |
 | 2. 코딩 | 팀 전원 | PR마다 AI 보조 흔적 + hallucination 사례 | `CLAUDE.md`, `API-CONTRACT.md`, `src/`, `evidence/failure-cases.md` | |
-| 3. 테스트 | (팀원 B) | AI 엣지케이스 30개로 API 부수기 (프론트 팀만 Playwright) | 500→400 before/after 로그 (`tests/e2e/`는 선택) | |
-| 4. 리뷰 | (팀원 C) | 딩코리뷰 판정 (반려 ≥ 1건) | `REVIEW-VERDICT.md` | |
+| 3. 테스트 | (팀원 B) | 동시 요청 50개로 정합성 깨기 → 락 또는 조건부 UPDATE로 해결 (프론트 팀만 Playwright) | 꼬임/정상 캡처 + 설명 3줄 (`tests/e2e/`는 선택) | |
+| 4. 리뷰 | (팀원 C) | 딩코리뷰 판정 (판단 없는 전체 반영 금지) | `REVIEW-VERDICT.md` | |
 | 5. 배포·운영 | (팀원 D) | 에러 → AI 자동 이슈 + 사람 검수 | 이슈 링크 + 검수 코멘트 (`scripts/ai-issue-report.sh`) | |
 
 ## 단계별 적용 흐름
@@ -32,13 +32,13 @@
 
 ### 3. 테스트
 
-- 산출물: AI 엣지케이스 before/after 로그 (`AI-EVIDENCE.md` 레인 3) — 프론트 팀만 `tests/e2e/*.spec.ts` 추가
-- 도구: Claude Code — 컨트롤러 기반 "깨질 요청 30개" curl 생성
-- 한계: (예: 인증 필요한 엔드포인트는 토큰 발급 후 재실행 예정)
+- 산출물: 동시 요청 정합성 깨짐 재현 → 수정 → 재실행 증명 (`AI-EVIDENCE.md` 레인 3) — 프론트 팀만 `tests/e2e/*.spec.ts` 추가
+- 도구: Claude Code — "같은 자원으로 동시 요청 50개" 스크립트 생성 (스크립트는 AI, 설명 3줄은 본인)
+- 한계: (예: 로컬 H2 기준 재현, 운영 DB 격리 수준 차이는 미검증)
 
 ### 4. 리뷰
 
-- 산출물: `REVIEW-VERDICT.md` — 딩코리뷰 지적 판정표 (반려 ≥ 1건)
+- 산출물: `REVIEW-VERDICT.md` — 딩코리뷰 지적 판정표 (지적별 확인 근거, 판단 없는 전체 반영 금지)
 - 도구: 중앙 딩코리뷰 (자동, 설정 불필요). `ai-review.yml` 은 선택
 - 한계: (예: Day 4 PR 부터 판정표 누적 시작. 초반 PR 은 사람 리뷰만)
 
@@ -61,6 +61,6 @@
 | --- | --- | --- | --- |
 | 기획 | PRD.md + 제거 목록 | 레인 1 이력서 문장 + 증거 | ⏳ |
 | 코딩 | src/, CLAUDE.md, API-CONTRACT.md, evidence/failure-cases.md | 레인 2 이력서 문장 + 증거 | ⏳ |
-| 테스트 | before/after 로그 (프론트 팀: tests/e2e/) | 레인 3 이력서 문장 + 증거 | ⏳ |
-| 리뷰 | REVIEW-VERDICT.md (반려 ≥ 1건) | 레인 4 이력서 문장 + 증거 | ⏳ |
+| 테스트 | 꼬임/정상 캡처 + 설명 3줄 (프론트 팀: tests/e2e/) | 레인 3 이력서 문장 + 증거 | ⏳ |
+| 리뷰 | REVIEW-VERDICT.md (지적별 확인 근거) | 레인 4 이력서 문장 + 증거 | ⏳ |
 | 운영 | AI 자동 이슈 + 검수 코멘트 | 레인 5 이력서 문장 + 증거 | ⏳ |
